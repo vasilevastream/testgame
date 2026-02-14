@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhone Lock</title>
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+.phone {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* пълна височина на екрана */
+    max-width: none;
+}
+
+.phone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+/* Точки за парола */
+.dots {
+    position: absolute;
+    top: 26%;
+    left:50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 85px;
+}
+
+.dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid rgb(254, 254, 254);
+}
+
+.dot.filled {
+    background: white;
+}
+
+/* Съобщение за грешна парола */
+#error-msg {
+    position: absolute;
+    top: 16%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: red;
+    font-size: 40px;
+    text-align: center;
+}
+
+/* Бутоните за цифрите */
+.key {
+    position: absolute;
+    width: 13%;
+    height: 7%;
+    background: transparent; /* временно видими за нагласяне */
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+/* Позиции на цифрите */
+.k1 { top: 37%; left: 20%; }
+.k2 { top: 37%; left: 44%; }
+.k3 { top: 37%; left: 68%; }
+.k4 { top: 48%; left: 20%; }
+.k5 { top: 48%; left: 44%; }
+.k6 { top: 48%; left: 68%; }
+.k7 { top: 58%; left: 20%; }
+.k8 { top: 58%; left: 44%; }
+.k9 { top: 58%; left: 68%; }
+.k0 { top: 69%; left: 43.5%; }
+/* Бутони за приложения на отключения iPhone */
+.app-btn { 
+    position: absolute;   /* задължително */
+    width: 16%;            /* или пробвай 6-10% според размера на иконката */
+    height: 7%;           /* пропорционално на ширината */
+    border-radius: 30%;   /* малко заобляне */
+    background:transparent; /* временно за нагласяне */
+    border: none; /* временно, за да виждаш къде е бутонът */
+    cursor: pointer;
+}
+
+/* Позиции на отделните приложения */
+.tiktok { top: 31%; left: 30%; }
+.instagram { top: 8%; left: 30%; }
+.facebook { top: 19.5%; left: 54%; }
+
+#home {
+    display: none;
+    width: 100%;
+    height: 100%; /* важи височината, за да е еднаква с lock */
+    position: relative;  /* важна промяна */
+}
+
+/* Само втората снимка (iphone-home) да се покаже с еднакъв размер като lock */
+#home img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+/* === Мобилна версия за телефони === */
+@media (max-width: 500px) {
+
+    /* Lock screen (въвеждане на парола) */
+    .phone#lock {
+        width: 100%;
+        height: 100vh;
+    }
+
+    .phone#lock img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Точки за паролата */
+    .dots {
+        top: 20%; /* по-нагоре за мобилни екрани */
+        gap: 15px; /* разстояние между кръгчетата */
+    }
+
+    .dot {
+        width: 15px;   /* по-големи кръгчета */
+        height: 15px;
+    }
+
+    /* Невидими бутони (цифри) */
+    .key {
+        width: 15%;   /* малко по-големи за мобилни */
+        height: 8%;
+    }
+
+    /* Позиции на цифрите за мобилни екрани (можеш да коригираш ако е нужно) */
+    .k1 { top: 35%; left: 18%; }
+    .k2 { top: 35%; left: 44%; }
+    .k3 { top: 35%; left: 70%; }
+    .k4 { top: 46%; left: 18%; }
+    .k5 { top: 46%; left: 44%; }
+    .k6 { top: 46%; left: 70%; }
+    .k7 { top: 57%; left: 18%; }
+    .k8 { top: 57%; left: 44%; }
+    .k9 { top: 57%; left: 70%; }
+    .k0 { top: 68%; left: 44%; }
+
+    /* Home screen (след отключване) */
+    #home {
+        width: 100%;
+        height: 100vh;
+    }
+
+    #home img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Бутоните на приложенията върху home screen */
+    .app-btn {
+        width: 15%;   /* размер на иконите */
+        height: 15%;
+        border-radius: 20%; /* леко заоблени, да пасват на иконите */
+        border: none; /* скриваме границата */
+        position: absolute;
+    }
+
+    /* Примерни позиции на приложенията – коригирай спрямо твоя снимка */
+    .tiktok { top: 30%; left: 20%; }
+    .instagram { top: 30%; left: 45%; }
+    .facebook { top: 30%; left: 70%; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Заключен екран -->
+<div class="phone" id="lock">
+    <img src="images/iphone-lock.jpg">
+
+    <p id="error-msg"></p>
+
+    <div class="dots">
+        <div class="dot" id="d1"></div>
+        <div class="dot" id="d2"></div>
+        <div class="dot" id="d3"></div>
+        <div class="dot" id="d4"></div>
+        <div class="dot" id="d5"></div>
+        <div class="dot" id="d6"></div>
+    </div>
+
+    <button class="key k1" onclick="press(1)"></button>
+    <button class="key k2" onclick="press(2)"></button>
+    <button class="key k3" onclick="press(3)"></button>
+    <button class="key k4" onclick="press(4)"></button>
+    <button class="key k5" onclick="press(5)"></button>
+    <button class="key k6" onclick="press(6)"></button>
+    <button class="key k7" onclick="press(7)"></button>
+    <button class="key k8" onclick="press(8)"></button>
+    <button class="key k9" onclick="press(9)"></button>
+    <button class="key k0" onclick="press(0)"></button>
+</div>
+
+<!-- След отключване -->
+<div id="home">
+    <img src="images/iphone-home.jpg">
+    <!-- бутоните -->
+    <button class="app-btn tiktok" onclick="openApp('tiktok')"></button>
+    <button class="app-btn instagram" onclick="openApp('instagram')"></button>
+    <button class="app-btn facebook" onclick="openApp('facebook')"></button>
+</div>
+
+<!-- Екран на TikTok -->
+<div id="tiktok-app" class="app-screen" style="display:none;">
+    <img src="images/tiktok.jpg">
+</div>
+
+<!-- Екран на Photos -->
+<div id="instagram-app" class="app-screen" style="display:none;">
+    <img src="images/iloveyou.jpg">
+</div>
+
+<!-- Екран на Instagram -->
+<div id="facebook-app" class="app-screen" style="display:none;">
+    <img src="images/iloveyou.jpg">
+</div>
+
+<script>
+let entered = [];
+let correct = [1,1,1,1,1,1]; // паролата
+let errorMsg = document.getElementById("error-msg");
+
+function press(num){
+    if(entered.length < correct.length){
+        entered.push(num);
+        updateDots();
+    }
+    if(entered.length === correct.length){
+        setTimeout(check, 200);
+    }
+}
+
+function updateDots(){
+    for(let i=1; i<=correct.length; i++){
+        document.getElementById("d"+i).classList.remove("filled");
+    }
+    for(let i=0; i<entered.length; i++){
+        document.getElementById("d"+(i+1)).classList.add("filled");
+    }
+}
+
+function check(){
+    for(let i=0; i<correct.length; i++){
+        if(entered[i] !== correct[i]){
+            entered = [];
+            updateDots();
+            errorMsg.textContent = "Грешна парола! Опитай пак.";
+            return;
+        }
+    }
+    errorMsg.textContent = "";
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("home").style.display = "block";
+}
+
+// НОВО за приложения
+function openApp(app){
+    document.getElementById('home').style.display = 'none';
+    document.getElementById(app + '-app').style.display = 'block';
+}
+
+</script>
+
+</body>
+</html>
+
